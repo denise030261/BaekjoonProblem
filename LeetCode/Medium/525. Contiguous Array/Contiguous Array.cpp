@@ -12,7 +12,6 @@ public:
             if(nums[i]==0) nums[i]=-1;
 
             sum+=nums[i];
-            cout << nums[i] << ' ' << sum << '\n';
             if(um.find(sum)!=um.end())
             {
                 answer=max(answer,i-um[sum]);
