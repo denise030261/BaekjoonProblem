@@ -2,60 +2,40 @@ class Solution {
 public:
     int longestSubarray(vector<int>& nums, int limit) {
         int answer=0;
-        int n=nums.size();
+        deque<int> maxDq;
+        deque<int> minDq;
 
-        int start=0;
-        int end=0;
-        priority_queue<pair<int,int>> min_pq;
-        priority_queue<pair<int,int>> max_pq;
-        min_pq.push({-nums[0],0});
-        max_pq.push({nums[0],0});
-        while(start<=end && end<n)
+        int left=0;
+        for(int right=0;right<nums.size();right++)
         {
-            int min_order=0;
-            int max_order=0;
-            while(!min_pq.empty() && (min_pq.top().second<start || min_pq.top().second>end))
+            while(!maxDq.empty() && nums[maxDq.back()]<=nums[right])
             {
-                min_pq.pop();
+                maxDq.pop_back();
             }
-            while(!max_pq.empty() && (max_pq.top().second<start || max_pq.top().second>end))
+            maxDq.push_back(right);
+
+            while(!minDq.empty() && nums[minDq.back()]>=nums[right])
             {
-                max_pq.pop();
+                minDq.pop_back();
+            }
+            minDq.push_back(right);
+
+            while(nums[maxDq.front()]-nums[minDq.front()]>limit)
+            {
+                left++;
+                if(maxDq.front()<left)
+                {
+                    maxDq.pop_front();
+                }
+
+                if(minDq.front()<left)
+                {
+                    minDq.pop_front();
+                }
             }
 
-            if(min_pq.empty())
-            {
-                min_order=nums[end];
-            }
-            else
-            {
-                min_order=-min_pq.top().first;
-            }
-
-            if(max_pq.empty())
-            {
-                max_order=nums[end];
-            }
-            else
-            {
-                max_order=max_pq.top().first;
-            }
-            //cout << start << ' ' << end << ' ' << min_order <<' ' << max_order<< '\n';
-
-            if(abs(max(max_order,nums[end])-min(min_order,nums[end]))<=limit)
-            {
-                min_pq.push({-nums[end],end});
-                max_pq.push({nums[end],end});
-                answer=max(answer,end-start+1);
-                end++;
-                //cout << answer << " 갱신\n";
-            }
-            else
-            {
-                start++;
-            }
+            answer=max(answer,right-left+1);
         }
-
 
         return answer;
     }

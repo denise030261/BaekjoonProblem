@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 85.4 MB (Beats 43.00%), 시간: 128 ms (Beats 28.43%), 언어: C++
+메모리: 74 MB (Beats 87.89%), 시간: 20 ms (Beats 81.83%), 언어: C++
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queu
 
 ### 제출 일자
 
-2026년 12월 08일 15:08:06
+2026년 12월 08일 15:54:55
 
 > 출처: LeetCode, https://leetcode.com/
