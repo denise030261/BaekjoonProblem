@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 89.5 MB (Beats 13.52%), 시간: 114 ms (Beats 53.21%), 언어: C++
+메모리: 14.6 MB (Beats 84.82%), 시간: 44 ms (Beats 88.54%), 언어: C++
 
 ### 분류
 
@@ -12,6 +12,6 @@ Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Fu
 
 ### 제출 일자
 
-2026년 12월 10일 12:27:28
+2026년 12월 10일 15:27:08
 
 > 출처: LeetCode, https://leetcode.com/
