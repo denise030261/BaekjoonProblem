@@ -4,7 +4,6 @@ public:
         int answer=0;
         int n=nums1.size();
         int m=nums2.size();
-        //vector<vector<int>> dp(n+1,vector<int>(m+1,0));
         vector<int> dp(m+1,0);
 
         for(int i=1;i<=n;i++)
