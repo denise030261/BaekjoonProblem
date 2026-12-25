@@ -5,6 +5,7 @@ public:
         int n=arr.size();
         int left=0;
         int right=n-1;
+        if(n==1) return 0;
         
         while(left+1<n && arr[left]<=arr[left+1])
         {
