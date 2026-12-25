@@ -13,7 +13,7 @@ public:
 
         if(left==n-1) return 0;
 
-        while(arr[right-1]<=arr[right] && right-1>=0)
+        while(right-1>=0 && arr[right-1]<=arr[right])
         {
             right--;
         }
